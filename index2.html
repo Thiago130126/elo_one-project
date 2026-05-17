@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elo One</title>
+  <meta name="description" content="Landing page moderna e futurista com soluções digitais sob medida." />
+
+  <!--
+    Troque o arquivo abaixo para comparar:
+      styles-glass.css  → versão COM efeito glassmorphism
+      styles-flat.css   → versão SEM glassmorphism (sólida)
+  -->
+  <link rel="stylesheet" href="styles2-glassmor.css" />
+</head>
+<body>
+  <!-- Fundo: linhas com curvas de 90° vindas de cima e de baixo, encontrando-se no centro -->
+  <div class="bg-streaming" aria-hidden="true">
+    <svg
+      class="circuit"
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <radialGradient id="centerGlow" cx="50%" cy="50%" r="40%">
+          <stop offset="0%" stop-color="#59b0ff" stop-opacity="0.45" />
+          <stop offset="60%" stop-color="#59b0ff" stop-opacity="0.05" />
+          <stop offset="100%" stop-color="#59b0ff" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Glow central onde as linhas se encontram -->
+      <ellipse class="center-glow" cx="500" cy="500" rx="420" ry="180" fill="url(#centerGlow)" />
+
+      <!-- LINHAS DE CIMA: descem verticalmente e dobram 90° em direção ao centro -->
+      <g class="lines lines-top">
+        <path d="M 60  0 V 180 H 500" />
+        <path d="M 150 0 V 110 H 500" />
+        <path d="M 240 0 V 340 H 500" />
+        <path d="M 330 0 V 230 H 500" />
+        <path d="M 420 0 V 420 H 500" />
+        <path d="M 580 0 V 470 H 500" />
+        <path d="M 670 0 V 280 H 500" />
+        <path d="M 760 0 V 380 H 500" />
+        <path d="M 850 0 V 160 H 500" />
+        <path d="M 940 0 V 250 H 500" />
+      </g>
+
+      <!-- LINHAS DE BAIXO: sobem verticalmente e dobram 90° em direção ao centro -->
+      <g class="lines lines-bottom">
+        <path d="M 70  1000 V 820 H 500" />
+        <path d="M 160 1000 V 890 H 500" />
+        <path d="M 260 1000 V 660 H 500" />
+        <path d="M 350 1000 V 770 H 500" />
+        <path d="M 440 1000 V 580 H 500" />
+        <path d="M 560 1000 V 540 H 500" />
+        <path d="M 660 1000 V 720 H 500" />
+        <path d="M 760 1000 V 620 H 500" />
+        <path d="M 860 1000 V 840 H 500" />
+        <path d="M 950 1000 V 750 H 500" />
+      </g>
+    </svg>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">// nova era digital</span>
+      <h1 class="title">
+        Mais do que <span class="accent">marketing</span>:<br />
+        um sistema para gerar e converter leads
+      </h1>
+      <p class="subtitle">
+        A Elo One Agency foi criada para resolver um problema comum: empresas que investem em marketing, mas não conseguem transformar leads em vendas.
+        Aqui, você não contrata apenas tráfego.
+        Você implementa um sistema completo de aquisição e conversão.
+      </p>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Tráfego Pago Estratégico</h3>
+        <p>Campanhas estruturadas para atrair pessoas com real potencial de compra.
+          <li>
+            <ul>Segmentação inteligente</ul>
+            <ul>Criativos focados em conversão</ul>
+            <ul>Otimização contínua baseada em dados</ul>
+          </li>
+          
+          Não é sobre gerar cliques. É sobre gerar oportunidades reais.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Agente de IA 24h</h3>
+        <p>Sites que carregam em milissegundos e oferecem uma experiência fluida em qualquer dispositivo.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◐</div>
+        <h3>Tecnologia de Ponta</h3>
+        <p>Stack moderna, escalável e preparada para o crescimento do seu projeto a longo prazo.</p>
+      </div>
+    </section>
+
+    <section class="content-block">
+      <h2>Por que escolher a gente?</h2>
+      <p>
+        Acreditamos que tecnologia boa é aquela que desaparece — funciona tão bem
+        que você nem percebe. Nossa missão é entregar produtos digitais que sejam
+        ao mesmo tempo bonitos, rápidos e confiáveis. Cada projeto é tratado como
+        único, com atenção obsessiva aos detalhes que fazem a diferença.
+      </p>
+      <p>
+        Trabalhamos com empresas de todos os tamanhos, desde startups em estágio
+        inicial até negócios consolidados que querem dar o próximo passo.
+        Independente do tamanho do desafio, nosso compromisso é o mesmo:
+        excelência na execução e clareza na comunicação.
+      </p>
+    </section>
+
+    <section class="content-block">
+      <h2>Como trabalhamos</h2>
+      <p>
+        Começamos ouvindo. Antes de desenhar uma única tela ou escrever uma linha
+        de código, mergulhamos no seu negócio para entender o que realmente
+        importa. A partir daí, construímos uma estratégia clara, definimos
+        prioridades e seguimos em ciclos curtos, com entregas frequentes e
+        transparência total.
+      </p>
+      <p>
+        Você acompanha cada etapa, dá feedback em tempo real e vê seu projeto
+        ganhando forma. Sem surpresas, sem promessas vazias — apenas trabalho
+        bem feito, no prazo combinado.
+      </p>
+    </section>
+
+    <section class="cta">
+      <h2>Pronto para começar?</h2>
+      <p>Fale com a gente agora mesmo pelo WhatsApp e receba uma proposta personalizada.</p>
+      <a class="whatsapp-btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+        <span class="btn-icon">▶</span>
+        Falar no WhatsApp
+      </a>
+    </section>
+  </main>
+</body>
+</html>

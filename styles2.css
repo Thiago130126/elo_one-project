@@ -1,0 +1,334 @@
+/* ============================================
+   styles-flat.css — versão SEM glassmorphism
+   (superfícies sólidas, sem blur)
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #2a3a4f;
+  --bg-deep: #1f2c3d;
+  --surface: #2f4159;
+  --surface-2: #34475f;
+  --text: #59b0ff;
+  --text-muted: rgba(89, 176, 255, 0.72);
+  --accent: #f49635;
+  --accent-glow: rgba(244, 150, 53, 0.55);
+  --accent-soft: rgba(244, 150, 53, 0.15);
+  --line: #f49635;  /*#59b0ff*/
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter",
+    Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Background — circuit lines (90° bends)
+   ============================================ */
+.bg-streaming {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(89, 176, 255, 0.10) 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+}
+
+.circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.circuit .lines path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-opacity: 0.18;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 2px rgba(89, 176, 255, 0.5));
+  stroke-dasharray: 60 940;
+  animation: streamPulse 6s linear infinite;
+}
+
+.circuit .lines-top path    { animation-name: streamPulseDown; }
+.circuit .lines-bottom path { animation-name: streamPulseUp; }
+
+.circuit .lines path:nth-child(1)  { animation-delay: 0s;    animation-duration: 5.5s; }
+.circuit .lines path:nth-child(2)  { animation-delay: -1.2s; animation-duration: 7s;   }
+.circuit .lines path:nth-child(3)  { animation-delay: -2.4s; animation-duration: 6.2s; }
+.circuit .lines path:nth-child(4)  { animation-delay: -0.8s; animation-duration: 8s;   }
+.circuit .lines path:nth-child(5)  { animation-delay: -3.1s; animation-duration: 6.8s; }
+.circuit .lines path:nth-child(6)  { animation-delay: -1.7s; animation-duration: 5.2s; }
+.circuit .lines path:nth-child(7)  { animation-delay: -4s;   animation-duration: 7.4s; }
+.circuit .lines path:nth-child(8)  { animation-delay: -2s;   animation-duration: 6s;   }
+.circuit .lines path:nth-child(9)  { animation-delay: -3.5s; animation-duration: 8.2s; }
+.circuit .lines path:nth-child(10) { animation-delay: -0.4s; animation-duration: 5.8s; }
+
+@keyframes streamPulseDown {
+  0%   { stroke-dashoffset: 1000;  stroke-opacity: 0; }
+  10%  { stroke-opacity: 0.9; }
+  100% { stroke-dashoffset: 0;     stroke-opacity: 0.9; }
+}
+@keyframes streamPulseUp {
+  0%   { stroke-dashoffset: -1000; stroke-opacity: 0; }
+  10%  { stroke-opacity: 0.9; }
+  100% { stroke-dashoffset: 0;     stroke-opacity: 0.9; }
+}
+
+.center-glow {
+  animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+@keyframes pulseGlow {
+  0%   { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 96px 32px 120px;
+}
+
+section {
+  margin-bottom: 120px;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding-top: 40px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: "SF Mono", "Menlo", monospace;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: lowercase;
+  margin-bottom: 28px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 999px;
+  background: rgba(244, 150, 53, 0.08);
+}
+
+.title {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+
+.title .accent {
+  color: var(--accent);
+  text-shadow: 0 0 24px var(--accent-glow);
+}
+
+.subtitle {
+  font-size: clamp(15px, 1.4vw, 19px);
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Features — SÓLIDO (sem blur) */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid rgba(89, 176, 255, 0.14);
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: var(--accent-soft);
+  background: var(--surface-2);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 0 20px rgba(244, 150, 53, 0.2);
+}
+
+.feature-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.feature-card p {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* Content blocks — SÓLIDO */
+.content-block {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 36px 32px;
+  background: var(--surface);
+  border: 1px solid rgba(89, 176, 255, 0.10);
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+}
+
+.content-block h2 {
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  position: relative;
+  padding-left: 18px;
+  color: var(--text);
+}
+
+.content-block h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  height: 76%;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.content-block p {
+  color: var(--text-muted);
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+.content-block p:last-child { margin-bottom: 0; }
+
+/* CTA — SÓLIDO */
+.cta {
+  text-align: center;
+  padding: 64px 32px;
+  border: 1px solid rgba(89, 176, 255, 0.14);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.cta h2 {
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.cta p {
+  color: var(--text-muted);
+  font-size: 17px;
+  margin-bottom: 36px;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  box-shadow: 0 0 0 0 var(--accent-glow), 0 8px 24px rgba(244, 150, 53, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 6px rgba(244, 150, 53, 0.15),
+    0 12px 32px rgba(244, 150, 53, 0.45);
+}
+
+.btn-icon { font-size: 14px; }
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 900px) {
+  .features { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 64px 18px 80px; }
+  section { margin-bottom: 72px; }
+  .features { grid-template-columns: 1fr; gap: 16px; }
+  .feature-card { padding: 26px 22px; }
+  .content-block { padding: 28px 22px; }
+  .cta { padding: 44px 22px; }
+  .whatsapp-btn { width: 100%; justify-content: center; padding: 16px 24px; }
+
+  .circuit .lines path {
+    stroke-opacity: 0.14;
+    animation-duration: 9s;
+  }
+  .center-glow { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit .lines path,
+  .center-glow {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-opacity: 0.22;
+  }
+}
